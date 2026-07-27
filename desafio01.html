@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variáveis</title>
+</head>
+<body>
+    <h1>Variáveis</h1>
+
+    <script>
+   
+        var nome = prompt("Digite seu nome:");
+        var salario = parseFloat(prompt("seu salario:"));
+        var venda = parseInt(prompt("Digite o valor das vendas:"));
+        var comissao = 0;
+
+        comissao = venda * 0.025;
+        salario = salario + comissao;
+
+        document.write('<h1>Olá ' + nome + ', você irá receber: ' + salario+ ' esse mês </h1>');
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var nome = prompt('Digite seu nome:');
+        var classe = prompt('Digite sua classe: (1, 2 ou 3)');
+        var venda = prompt('Digite o valor das vendas:');
+
+    if (classe == '1') {
+        var salario = 1500.00;
+    
+
+        total = salario + (venda * 0.025);
+    }
+        if (classe == '2') {
+        var salario = 2000.00;
+   
+        total = salario + (venda * 0.03);
+        }
+        if (classe == '3') {
+        var salario = 3000.00;
+         
+        total = salario + (venda * 0.035);
+        }
+        document.write('<h1>Olá ' + nome + ', você irá receber: ' + total+ ' esse mês </h1>');
+        </script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>if e else</title>
+    <script>
+    var nome = prompt("Digite o nome do aluno:");
+    var nota = prompt("Digite a nota do aluno:");
+    var frequencia = prompt("Digite a frequencia do aluno:");
+    var media = 7;
+    var frequenciaMinima = 75;
+
+   if (nota >= media && frequencia >= frequenciaMinima) {
+       document.write("<h1>Aluno aprovado!</h1>");
+    } else if (nota >= media && frequencia < frequenciaMinima) {
+        document.write("<h1>Aluno reprovado por falta!</h1>");
+    } else if (nota < media && frequencia >= frequenciaMinima) {
+        document.write("<h1>Aluno reprovado por nota!</h1>");
+    } else {
+        document.write("<h1>Aluno reprovado por nota e falta!</h1>");
+    }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
