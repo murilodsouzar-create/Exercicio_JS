@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caixa Eletrônico</title>
+</head>
+
+<body>
+
+<h2>Caixa Eletrônico</h2>
+
+<input type="text" id="usuario" placeholder="Usuário"><br><br>
+
+<input type="password" id="senha" placeholder="Senha"><br><br>
+
+<input type="number" id="valor" placeholder="Valor da operação"><br><br>
+
+<button onclick="confirmar()">Confirmar Operação</button>
+
+<script>
+    // 
+    window.onload = function() {
+        alert('Caixa Eletrônico Pronto. Insira seus dados.');
+    }
+
+    
+    document.getElementById("senha").addEventListener("keyup", function() {
+        console.log('Detectando digitação segura...');
+    });
+
+    // 🔹 Regra 3 - Clique no botão
+    function confirmar() {
+        alert('Processando transação... Por favor, aguarde.');
+    }
+
+    // 🔹 Regra 4 - Bloqueio ao sair
+    window.onbeforeunload = function() {
+        return "Tem certeza que deseja sair?";
+    }
+
+    // 🔹 EXTRA - Validação de valor
+    document.getElementById("valor").addEventListener("input", function() {
+        let valor = this.value;
+
+        if (valor < 0) {
+            alert("Valor inválido!");
+            this.value = "";
+        }
+    });
+</script>
+
+</body>
+</html>
