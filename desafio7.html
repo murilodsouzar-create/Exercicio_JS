@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Carrinho de Compras</title>
+</head>
+
+<body>
+
+    <b>Sistema de Carrinho de Compras</b>
+
+    <br><br>
+
+    <label>Fruta:</label>
+    <input
+        type="text"
+        id="fruta"
+        placeholder="Ex: Maçã"
+        size="17"
+    >
+
+    <br><br>
+
+    <label>Quantidade:</label>
+    <input
+        type="number"
+        id="quantidade"
+        placeholder="Ex: 5"
+        size="17"
+    >
+
+    <br><br>
+
+    <label>Valor Unitário:</label>
+    <input
+        type="number"
+        id="valor"
+        placeholder="Ex: 2.50"
+        step="0.01"
+        size="17"
+    >
+
+    <br><br>
+
+    <button onclick="adicionarCarrinho()">
+        Adicionar ao Carrinho
+    </button>
+
+    <br><br>
+
+    <b>Resumo do Carrinho:</b>
+
+    <br><br>
+
+    <textarea
+        id="resumo"
+        rows="10"
+        cols="50"
+        readonly
+    >Seu carrinho está vazio</textarea>
+
+
+    <script>
+        // Lista de produtos
+        let carrinho = [];
+
+        function adicionarCarrinho() {
+
+            // Pegar os valores dos campos
+            let fruta = document.getElementById("fruta").value;
+
+            let quantidade =
+                Number(document.getElementById("quantidade").value);
+
+            let valor =
+                Number(document.getElementById("valor").value);
+
+            // Verificar se os campos estão preenchidos
+            if (fruta == "" || quantidade <= 0 || valor <= 0) {
+                alert("Preencha todos os campos corretamente!");
+                return;
+            }
+
+            // Calcular o total do produto
+            let total = quantidade * valor;
+
+            // Criar o produto
+            let produto = {
+                fruta: fruta,
+                quantidade: quantidade,
+                valor: valor,
+                total: total
+            };
+
+            // Adicionar produto ao carrinho
+            carrinho.push(produto);
+
+            // Mostrar o carrinho
+            mostrarCarrinho();
+
+            // Limpar os campos
+            document.getElementById("fruta").value = "";
+            document.getElementById("quantidade").value = "";
+            document.getElementById("valor").value = "";
+        }
+
+
+        function mostrarCarrinho() {
+
+            let texto = "";
+            let totalCarrinho = 0;
+
+            // Percorrer o carrinho
+            for (let i = 0; i < carrinho.length; i++) {
+
+                texto +=
+                    "Fruta: " +
+                    carrinho[i].fruta +
+                    "\n";
+
+                texto +=
+                    "Quantidade: " +
+                    carrinho[i].quantidade +
+                    "\n";
+
+                texto +=
+                    "Valor Unitário: R$ " +
+                    carrinho[i].valor.toFixed(2) +
+                    "\n";
+
+                texto +=
+                    "Total: R$ " +
+                    carrinho[i].total.toFixed(2) +
+                    "\n";
+
+                texto +=
+                    "------------------------------\n";
+
+                totalCarrinho += carrinho[i].total;
+            }
+
+            // Mostrar o total do carrinho
+            texto +=
+                "\nTOTAL DO CARRINHO: R$ " +
+                totalCarrinho.toFixed(2);
+
+            document.getElementById("resumo").value = texto;
+        }
+    </script>
+
+</body>
+
+</html>

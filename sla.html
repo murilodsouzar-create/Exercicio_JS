@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>BROTO — Manual de Identidade Visual</title>
+<style>
+
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-400-normal.woff2') format('woff2');font-weight:400;}
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-500-normal.woff2') format('woff2');font-weight:500;}
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2');font-weight:700;}
+@font-face{font-family:'Archivo Black';src:url('fonts/archivo-latin-900-normal.woff2') format('woff2');font-weight:900;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-400-normal.woff2') format('woff2');font-weight:400;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-500-normal.woff2') format('woff2');font-weight:500;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-600-normal.woff2') format('woff2');font-weight:600;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-700-normal.woff2') format('woff2');font-weight:700;}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');font-weight:500;}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');font-weight:600;}
+
+:root{
+  --paper:#F5F1E3;
+  --paper-alt:#EBE4CE;
+  --ink:#16241C;
+  --ink-soft:#4C5A50;
+  --ink-faint:#8B8E7F;
+  --line:#DAD2B4;
+  --line-strong:#B7AE8B;
+  --green:#2F7A4D;
+  --green-soft:#E4EFDE;
+  --terracotta:#C1622D;
+  --terracotta-soft:#F5E2D2;
+  --wrong:#D6198C;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+@page{ size:210mm 297mm; margin:0; }
+body{ font-family:'Inter', sans-serif; color:var(--ink); background:var(--paper); font-size:9.6pt; line-height:1.5; }
+
+.page{ position:relative; width:210mm; height:297mm; padding:16mm 16mm 14mm 16mm; background:var(--paper);
+  page-break-after:always; overflow:hidden; display:flex; flex-direction:column; }
+.page:last-child{page-break-after:auto;}
+
+.corner{position:absolute; width:5mm; height:5mm; border-color:var(--line-strong); z-index:5;}
+.corner.tl{top:7mm; left:7mm; border-top:0.6pt solid var(--line-strong); border-left:0.6pt solid var(--line-strong);}
+.corner.tr{top:7mm; right:7mm; border-top:0.6pt solid var(--line-strong); border-right:0.6pt solid var(--line-strong);}
+.corner.bl{bottom:9mm; left:7mm; border-bottom:0.6pt solid var(--line-strong); border-left:0.6pt solid var(--line-strong);}
+.corner.br{bottom:9mm; right:7mm; border-bottom:0.6pt solid var(--line-strong); border-right:0.6pt solid var(--line-strong);}
+
+.meta{ display:flex; justify-content:space-between; align-items:center; font-family:'IBM Plex Mono'; font-size:7.3pt;
+  letter-spacing:0.04em; color:var(--green); text-transform:uppercase; margin-bottom:7mm; padding-bottom:2.6mm; border-bottom:0.6pt solid var(--line); }
+.meta .dots{color:var(--line-strong);}
+.kicker{ font-family:'IBM Plex Mono'; font-size:7.6pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:2.2mm; display:block; }
+h1.title{ font-family:'Space Grotesk'; font-weight:700; font-size:25pt; letter-spacing:-0.01em; color:var(--ink); line-height:1.05; margin-bottom:3mm; }
+p.lede{ font-size:10.3pt; color:var(--ink-soft); max-width:145mm; margin-bottom:7mm; line-height:1.5; }
+h2.label{ font-family:'IBM Plex Mono'; font-size:7.8pt; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink);
+  margin-bottom:3mm; display:flex; align-items:center; gap:5px; }
+h2.label::before{content:''; width:6px; height:6px; background:var(--green); display:inline-block; flex:none;}
+.body-grid{ display:flex; gap:9mm; flex:1; min-height:0; }
+.col{ flex:1; min-width:0; }
+.stack > * + *{ margin-top:4mm; }
+
+ul.checklist{ list-style:none; }
+ul.checklist li{ position:relative; padding-left:5.2mm; margin-bottom:3mm; font-size:9.3pt; color:var(--ink); line-height:1.45; }
+ul.checklist li::before{ content:''; position:absolute; left:0; top:1.9mm; width:2.6mm; height:2.6mm; background:var(--green); border-radius:50%;}
+ul.checklist li b{font-weight:600;}
+ul.checklist li span.sub{display:block; color:var(--ink-soft); font-size:8.4pt; margin-top:0.6mm;}
+
+.tip{ margin-top:5mm; padding:4mm 4.5mm; background:var(--terracotta-soft); border-left:2pt solid var(--terracotta); }
+.tip .tip-label{font-family:'IBM Plex Mono'; font-size:7.2pt; text-transform:uppercase; letter-spacing:0.08em; color:#7A3D18; margin-bottom:1.6mm; display:block; font-weight:600;}
+.tip p{font-size:8.7pt; color:#5C3013; line-height:1.5;}
+.note{ margin-top:4mm; padding:4mm 4.5mm; background:var(--green-soft); border-left:2pt solid var(--green); }
+.note .note-label{font-family:'IBM Plex Mono'; font-size:7.2pt; text-transform:uppercase; letter-spacing:0.08em; color:#215A38; margin-bottom:1.6mm; display:block; font-weight:600;}
+.note p{font-size:8.7pt; color:#204A31; line-height:1.5;}
+
+.footer{ margin-top:6mm; padding-top:2.6mm; border-top:0.6pt solid var(--line); display:flex; justify-content:space-between;
+  align-items:center; font-family:'IBM Plex Mono'; font-size:6.8pt; letter-spacing:0.06em; color:var(--ink-faint); text-transform:uppercase; }
+.footer .pnum{color:var(--ink); font-weight:600;}
+
+.swatchgrid{ display:grid; grid-template-columns:repeat(5,1fr); gap:3mm; }
+.swatch{ border:0.6pt solid var(--line-strong); }
+.swatch .chip{ height:20mm; }
+.swatch .info{ padding:2mm 2.4mm; background:var(--paper); }
+.swatch .info .role{font-family:'IBM Plex Mono'; font-size:6.6pt; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-faint); display:block;}
+.swatch .info .hex{font-family:'IBM Plex Mono'; font-size:7.6pt; color:var(--ink); font-weight:600; margin-top:1mm; display:block;}
+
+.specimen{ border:0.6pt solid var(--line-strong); padding:4mm 5mm; margin-bottom:3mm; background:var(--paper);}
+.specimen .role{font-family:'IBM Plex Mono'; font-size:6.8pt; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:1.6mm; display:block;}
+
+table.spec{ width:100%; border-collapse:collapse; font-size:8.4pt; }
+table.spec th{ text-align:left; font-family:'IBM Plex Mono'; font-size:6.9pt; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-faint); padding:2mm 2.5mm; border-bottom:0.8pt solid var(--ink); }
+table.spec td{ padding:2.6mm 2.5mm; border-bottom:0.5pt solid var(--line); color:var(--ink); vertical-align:top;}
+
+.cols3{ display:flex; gap:6mm; flex:1; min-height:0;}
+.cols3 .c{ flex:1; }
+.cap{ font-size:8pt; color:var(--ink-soft); line-height:1.5; margin-top:2mm;}
+.pair{ display:flex; gap:5mm; flex:1; min-height:0;}
+
+.frame{ border:0.6pt solid var(--line-strong); background:var(--paper); display:flex; align-items:center; justify-content:center; }
+.frame .fr-tag{ position:absolute; top:3mm; left:3.5mm; font-family:'IBM Plex Mono'; font-size:6.8pt; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint);}
+
+/* ===== sprout mark ===== */
+svg .leaf{ fill:currentColor; }
+svg .stem{ fill:currentColor; }
+.mark-ink{ color:var(--ink); }
+.mark-green{ color:var(--green); }
+.mark-paper{ color:var(--paper); }
+.mark-terracotta{ color:var(--terracotta); }
+.mark-wrong{ color:var(--wrong); }
+
+.lockup-h{ display:flex; align-items:center; gap:4mm; }
+.lockup-v{ display:flex; flex-direction:column; align-items:center; gap:2mm; }
+.wordmark{ font-family:'Space Grotesk'; font-weight:700; letter-spacing:-0.01em; }
+
+.toc-item{ display:flex; align-items:baseline; gap:4mm; padding:3.4mm 0; border-bottom:0.5pt solid var(--line); }
+.toc-item .num{ font-family:'IBM Plex Mono'; font-size:9pt; color:var(--green); font-weight:600; width:8mm; flex:none;}
+.toc-item .t{ font-family:'Space Grotesk'; font-weight:500; font-size:11.5pt; flex:1; }
+.toc-item .d{ font-size:8.3pt; color:var(--ink-soft); flex:2; }
+.toc-item .p{ font-family:'IBM Plex Mono'; font-size:8pt; color:var(--ink-faint);}
+.toc-section-label{ font-family:'IBM Plex Mono'; font-size:7.4pt; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-faint); margin:5mm 0 1mm 0;}
+.toc-section-label:first-child{margin-top:0;}
+
+.cover{ background:var(--ink); color:var(--paper); display:flex; flex-direction:column; justify-content:space-between; padding:16mm; }
+.cover .corner{border-color:#3C4A40;}
+.cover .top-row{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:7.6pt; letter-spacing:0.1em; text-transform:uppercase; color:#9AA398;}
+.cover .mid{ margin-top:auto; margin-bottom:auto;}
+.cover .eyebrow{font-family:'IBM Plex Mono'; font-size:8.6pt; letter-spacing:0.14em; text-transform:uppercase; color:#8FD19E; margin-bottom:8mm; display:block;}
+.cover .sub{ margin-top:8mm; font-size:11pt; color:#C6CBC3; max-width:110mm; line-height:1.55;}
+.cover .bottom-row{ display:flex; justify-content:space-between; align-items:flex-end; font-family:'IBM Plex Mono'; font-size:7.4pt; color:#8B9188; letter-spacing:0.05em;}
+
+</style>
+</head>
+<body>
+
+<!-- SVG symbol defs, reused everywhere -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="sprout" viewBox="0 0 120 170">
+  <rect class="stem" x="57" y="126" width="6" height="32" rx="3"/>
+  <g transform="rotate(-34 60 130)"><path class="leaf" d="M60,130 C25,112 12,65 60,20 C108,65 95,112 60,130 Z"/></g>
+  <g transform="rotate(26 60 130)"><path class="leaf" d="M60,130 C25,112 12,65 60,20 C108,65 95,112 60,130 Z"/></g>
+</symbol>
+<symbol id="leafsingle" viewBox="0 0 120 150">
+  <path class="leaf" d="M60,130 C25,112 12,65 60,20 C108,65 95,112 60,130 Z"/>
+</symbol>
+</defs>
+</svg>
+
+<!-- ============================================================ -->
+<!-- 00 — CAPA -->
+<!-- ============================================================ -->
+<section class="page cover">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="top-row">
+    <span>Marca fictícia · Projeto exemplo</span>
+    <span>Manual de Identidade Visual</span>
+  </div>
+  <div class="mid">
+    <span class="eyebrow">Assinatura de plantas para apartamento pequeno</span>
+    <div class="lockup-h" style="margin-bottom:10mm;">
+      <svg viewBox="0 0 120 170" style="width:24mm; height:auto;" class="mark-green"><use href="#sprout"/></svg>
+      <span class="wordmark" style="font-size:56pt; color:var(--paper);">broto</span>
+    </div>
+    <p class="sub">Manual de identidade visual — versão 1.0. Este documento reúne o racional, o sistema visual e as regras de aplicação da marca BROTO, criada como exemplo preenchido para uso didático.</p>
+  </div>
+  <div class="bottom-row">
+    <span>BROTO — MANUAL DE MARCA</span>
+    <span>Exemplo de referência para alunos de Design Digital</span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 01 — SUMÁRIO -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>broto — manual de marca</span><span class="dots">SUMÁRIO</span></div>
+  <span class="kicker">Índice</span>
+  <h1 class="title">Sumário</h1>
+  <p class="lede">Guia de leitura do manual — da fundamentação da marca até a ficha técnica de aplicação.</p>
+
+  <div class="toc-list">
+    <div class="toc-section-label">Fundamentos</div>
+    <div class="toc-item"><span class="num">01</span><span class="t">Briefing da marca</span><span class="d">Missão, valores, público e posicionamento</span><span class="p">pág. 03</span></div>
+    <div class="toc-item"><span class="num">02</span><span class="t">Conceito criativo</span><span class="d">"O primeiro broto"</span><span class="p">pág. 04</span></div>
+    <div class="toc-section-label">Logotipo</div>
+    <div class="toc-item"><span class="num">03</span><span class="t">Racional do logotipo</span><span class="d">Explorações e forma final</span><span class="p">pág. 05</span></div>
+    <div class="toc-item"><span class="num">04</span><span class="t">Versões e assinatura</span><span class="d">Principal, secundária, símbolo</span><span class="p">pág. 06</span></div>
+    <div class="toc-item"><span class="num">05</span><span class="t">Construção e grid</span><span class="d">Proporções e malha</span><span class="p">pág. 07</span></div>
+    <div class="toc-item"><span class="num">06</span><span class="t">Área de proteção &amp; tamanho mínimo</span><span class="d">Respiro e legibilidade</span><span class="p">pág. 08</span></div>
+    <div class="toc-item"><span class="num">07</span><span class="t">Usos incorretos</span><span class="d">O que nunca fazer com a marca</span><span class="p">pág. 09</span></div>
+    <div class="toc-section-label">Linguagem visual</div>
+    <div class="toc-item"><span class="num">08</span><span class="t">Paleta de cores</span><span class="d">Cores, códigos e justificativa</span><span class="p">pág. 10</span></div>
+    <div class="toc-item"><span class="num">09</span><span class="t">Tipografia</span><span class="d">Famílias e hierarquia</span><span class="p">pág. 11</span></div>
+    <div class="toc-item"><span class="num">10</span><span class="t">Elementos gráficos</span><span class="d">Padrão, ícones de cuidado</span><span class="p">pág. 12</span></div>
+    <div class="toc-item"><span class="num">11</span><span class="t">Tom de voz</span><span class="d">Como a BROTO fala</span><span class="p">pág. 13</span></div>
+    <div class="toc-section-label">Aplicação</div>
+    <div class="toc-item"><span class="num">12</span><span class="t">Grid &amp; layout</span><span class="d">Sistema de composição</span><span class="p">pág. 14</span></div>
+    <div class="toc-item"><span class="num">13</span><span class="t">Aplicações da marca</span><span class="d">Cartão, etiqueta, Instagram</span><span class="p">pág. 15</span></div>
+    <div class="toc-item"><span class="num">14</span><span class="t">Ficha técnica final</span><span class="d">Todos os códigos reunidos</span><span class="p">pág. 16</span></div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">01</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 02 — BRIEFING -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Fundamentos</span><span class="dots">01</span></div>
+  <span class="kicker">Fundamentos</span>
+  <h1 class="title">Briefing da marca</h1>
+  <p class="lede">Assinatura mensal de plantas para quem mora em apartamento pequeno, nunca cultivou nada e tem medo de errar.</p>
+
+  <div class="body-grid">
+    <div class="col stack">
+      <div><h2 class="label">Missão</h2><p style="font-size:9.5pt; color:var(--ink-soft);">Tornar o cultivo de plantas simples e possível para quem nunca teve um jardim.</p></div>
+      <div><h2 class="label">Visão</h2><p style="font-size:9.5pt; color:var(--ink-soft);">Ser a porta de entrada de uma geração inteira para o cultivo doméstico — uma planta de cada vez.</p></div>
+      <div><h2 class="label">Posicionamento</h2><p style="font-size:9.5pt; color:var(--ink-soft);">Jardinagem para quem nunca teve jardim.</p></div>
+    </div>
+    <div class="col stack">
+      <div>
+        <h2 class="label">Valores</h2>
+        <ul class="checklist">
+          <li><b>Simplicidade antes de perfeição</b></li>
+          <li><b>Otimismo realista</b><span class="sub">dá pra errar, a planta pode até morrer.</span></li>
+          <li><b>Cuidado sem romantizar</b></li>
+          <li><b>Transparência</b><span class="sub">sobre o que realmente funciona.</span></li>
+        </ul>
+      </div>
+      <div class="note">
+        <span class="note-label">Público-alvo</span>
+        <p>25–40 anos, mora em apartamento pequeno em cidade grande, já matou pelo menos uma planta e tem vergonha disso. Tem renda para pequenos prazeres mensais.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:0;">
+    <span class="tip-label">Personalidade de marca</span>
+    <p>Acolhedora, mas não piegas. Didática, mas não professoral. Otimista, mas honesta quando a planta não vinga.</p>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">02</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 03 — CONCEITO CRIATIVO -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Fundamentos</span><span class="dots">02</span></div>
+  <span class="kicker">Fundamentos</span>
+  <h1 class="title">Conceito criativo</h1>
+  <p class="lede">A ideia central que origina todo o sistema visual da marca.</p>
+
+  <div class="body-grid">
+    <div class="col stack">
+      <div>
+        <h2 class="label">"O primeiro broto"</h2>
+        <p style="font-size:9.6pt; color:var(--ink-soft); line-height:1.6;">Toda floresta começa com uma semente que ninguém viu virar broto. A BROTO não promete um jardim perfeito — promete o primeiro passo: uma plantinha viva depois de três semanas. É um convite ao começo pequeno, não ao resultado grandioso.</p>
+      </div>
+      <div>
+        <h2 class="label">Tradução visual</h2>
+        <ul class="checklist">
+          <li><b>Marca pequena e redonda</b><span class="sub">nunca grandiosa ou "botânica-clássica" demais.</span></li>
+          <li><b>Cor otimista, não solene</b><span class="sub">verde vivo de folha nova, não verde-pinheiro corporativo.</span></li>
+          <li><b>Tom didático</b><span class="sub">tipografia utilitária nas etiquetas de cuidado.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <h2 class="label">Referências de humor visual</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm;">
+        <div class="frame" style="height:28mm; position:relative; background:var(--green-soft);"><span class="fr-tag">começo, não resultado</span></div>
+        <div class="frame" style="height:28mm; position:relative; background:var(--terracotta-soft);"><span class="fr-tag">vaso de barro, não vidro</span></div>
+        <div class="frame" style="height:28mm; position:relative; background:var(--paper-alt);"><span class="fr-tag">etiqueta de viveiro</span></div>
+        <div class="frame" style="height:28mm; position:relative; background:#fff;"><span class="fr-tag">luz de manhã, não estúdio</span></div>
+      </div>
+      <p class="cap">No manual real, esta grade seria substituída por imagens de moodboard — aqui está representada por blocos de cor para fins de exemplo.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">03</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 04 — RACIONAL DO LOGOTIPO -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Logotipo</span><span class="dots">03</span></div>
+  <span class="kicker">Logotipo</span>
+  <h1 class="title">Racional do logotipo</h1>
+  <p class="lede">Três direções foram exploradas antes de chegar à forma final.</p>
+
+  <div class="cols3" style="flex:none; margin-bottom:5mm; height:50mm;">
+    <div class="c frame" style="position:relative;">
+      <span class="fr-tag">Direção 1 — descartada</span>
+      <svg viewBox="0 0 100 100" style="width:22mm;"><path d="M30,70 L70,70 L64,40 L36,40 Z M40,40 L38,20 L62,20 L60,40 Z" fill="var(--ink-faint)"/></svg>
+    </div>
+    <div class="c frame" style="position:relative;">
+      <span class="fr-tag">Direção 2 — descartada</span>
+      <svg viewBox="0 0 120 150" style="width:16mm; color:var(--ink-faint);"><use href="#leafsingle"/></svg>
+    </div>
+    <div class="c frame" style="position:relative; border-color:var(--green); border-width:1pt;">
+      <span class="fr-tag" style="color:var(--green);">Direção 3 — escolhida</span>
+      <svg viewBox="0 0 120 170" style="width:16mm;" class="mark-green"><use href="#sprout"/></svg>
+    </div>
+  </div>
+
+  <div class="body-grid">
+    <div class="col">
+      <h2 class="label">Por que as outras foram descartadas</h2>
+      <ul class="checklist">
+        <li><b>Vaso estilizado</b><span class="sub">clichê do setor — praticamente toda marca de plantas usa um vaso.</span></li>
+        <li><b>Folha realista única</b><span class="sub">remete a identidade visual "eco-corporativa" genérica, sem personalidade própria.</span></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2 class="label">Por que a forma final funciona</h2>
+      <p style="font-size:9.3pt; color:var(--ink-soft); line-height:1.55;">Duas folhinhas nascendo de um mesmo ponto, em ângulos assimétricos (-34° e +26°) — a leve inclinação sugere movimento e crescimento real, não uma simetria perfeita e estática. Nada na natureza cresce perfeitamente reto, e a marca não deveria parecer que sim. O símbolo representa o <i>começo</i> — não uma planta adulta — reforçando o conceito "primeiro broto".</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">04</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 05 — VERSÕES E ASSINATURA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Logotipo</span><span class="dots">04</span></div>
+  <span class="kicker">Logotipo</span>
+  <h1 class="title">Versões e assinatura</h1>
+  <p class="lede">Logomarca (símbolo + wordmark): o símbolo isolado precisa funcionar como ícone de app, mas a maior parte das aplicações usa os dois juntos para consolidar reconhecimento — a marca é nova.</p>
+
+  <div class="pair" style="flex:1;">
+    <div class="frame" style="flex:1; position:relative;">
+      <span class="fr-tag">Versão principal</span>
+      <div class="lockup-h"><svg viewBox="0 0 120 170" style="width:16mm;" class="mark-ink"><use href="#sprout"/></svg><span class="wordmark" style="font-size:24pt;">broto</span></div>
+    </div>
+    <div class="frame" style="flex:1; position:relative;">
+      <span class="fr-tag">Versão secundária</span>
+      <div class="lockup-v"><svg viewBox="0 0 120 170" style="width:16mm;" class="mark-ink"><use href="#sprout"/></svg><span class="wordmark" style="font-size:16pt;">broto</span></div>
+    </div>
+    <div class="frame" style="flex:1; position:relative; background:var(--green);">
+      <span class="fr-tag" style="color:#DDEBD e;">Símbolo isolado (ícone de app)</span>
+      <div style="width:26mm; height:26mm; background:var(--green); border-radius:6mm; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 120 170" style="width:13mm;" class="mark-paper"><use href="#sprout"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">05</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 06 — CONSTRUÇÃO E GRID -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Logotipo</span><span class="dots">05</span></div>
+  <span class="kicker">Logotipo</span>
+  <h1 class="title">Construção e grid</h1>
+  <p class="lede">O símbolo é construído sobre duas circunferências-guia e um caule de largura constante (unidade "x"), garantindo que qualquer redesenho futuro mantenha as mesmas proporções.</p>
+
+  <div class="body-grid">
+    <div class="col">
+      <div class="frame" style="height:100%;">
+        <svg viewBox="-20 -10 160 200" style="width:60mm;">
+          <circle cx="35" cy="80" r="46" fill="none" stroke="var(--green)" stroke-width="0.6" stroke-dasharray="2 2"/>
+          <circle cx="85" cy="80" r="46" fill="none" stroke="var(--green)" stroke-width="0.6" stroke-dasharray="2 2"/>
+          <line x1="60" y1="0" x2="60" y2="180" stroke="var(--line-strong)" stroke-width="0.5" stroke-dasharray="1 2"/>
+          <line x1="0" y1="130" x2="120" y2="130" stroke="var(--line-strong)" stroke-width="0.5" stroke-dasharray="1 2"/>
+          <g class="mark-ink"><use href="#sprout"/></g>
+          <line x1="57" y1="145" x2="63" y2="145" stroke="var(--terracotta)" stroke-width="1.4"/>
+          <text x="66" y="148" font-family="IBM Plex Mono" font-size="6" fill="var(--terracotta)">x</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <h2 class="label">Notas de construção</h2>
+      <ul class="checklist">
+        <li><b>Unidade x</b><span class="sub">largura do caule central — usada como referência para todas as medidas do manual.</span></li>
+        <li><b>Duas circunferências</b><span class="sub">cada folha se inscreve em um círculo de mesmo raio, garantindo peso visual equilibrado entre os dois lados.</span></li>
+        <li><b>Eixo vertical central</b><span class="sub">ponto de origem das rotações assimétricas (-34° / +26°).</span></li>
+        <li><b>Linha de base</b><span class="sub">alinha o símbolo à linha de base da wordmark nas versões combinadas.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">06</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 07 — ÁREA DE PROTEÇÃO / TAMANHO MÍNIMO -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Logotipo</span><span class="dots">06</span></div>
+  <span class="kicker">Logotipo</span>
+  <h1 class="title">Área de proteção<br>&amp; tamanho mínimo</h1>
+  <p class="lede">A unidade "x" (largura do caule) define também a margem mínima de respiro ao redor da marca.</p>
+
+  <div class="pair" style="flex:1;">
+    <div class="col">
+      <h2 class="label">Área de proteção</h2>
+      <div class="frame" style="height:52mm; position:relative;">
+        <div style="border:0.6pt dashed var(--terracotta); padding:8mm; display:flex; align-items:center; justify-content:center;">
+          <div class="lockup-h"><svg viewBox="0 0 120 170" style="width:11mm;" class="mark-ink"><use href="#sprout"/></svg><span class="wordmark" style="font-size:16pt;">broto</span></div>
+        </div>
+      </div>
+      <p class="cap">Margem mínima = 3x em todos os lados. Nenhum elemento (texto, imagem, borda) pode invadir essa área.</p>
+    </div>
+    <div class="col">
+      <h2 class="label">Tamanho mínimo</h2>
+      <div class="frame" style="height:52mm; position:relative;">
+        <div class="lockup-h"><svg viewBox="0 0 120 170" style="width:6mm;" class="mark-ink"><use href="#sprout"/></svg><span class="wordmark" style="font-size:8pt;">broto</span></div>
+      </div>
+      <p class="cap">Digital: símbolo isolado nunca menor que 20px · logomarca completa nunca menor que 90px de largura.<br>Impresso: símbolo nunca menor que 6mm · logomarca completa nunca menor que 22mm.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">07</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 08 — USOS INCORRETOS -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Logotipo</span><span class="dots">07</span></div>
+  <span class="kicker">Logotipo</span>
+  <h1 class="title">Usos incorretos</h1>
+  <p class="lede">Exemplos reais de deturpação da marca BROTO — o que nunca deve ser feito.</p>
+
+  <div class="cols3" style="flex:1;">
+    <div class="c frame" style="position:relative;">
+      <span class="fr-tag">Não distorcer</span>
+      <svg viewBox="0 0 120 170" style="width:20mm; transform:scaleX(2.3) scaleY(0.55); transform-origin:center;" class="mark-ink"><use href="#sprout"/></svg>
+    </div>
+    <div class="c frame" style="position:relative;">
+      <span class="fr-tag">Não recolorir</span>
+      <svg viewBox="0 0 120 170" style="width:20mm;" class="mark-wrong"><use href="#sprout"/></svg>
+    </div>
+    <div class="c frame" style="position:relative;">
+      <span class="fr-tag">Não recompor</span>
+      <div style="transform:rotate(10deg);">
+        <svg viewBox="0 0 120 170" style="width:14mm; margin-left:12mm; display:block;" class="mark-ink"><use href="#sprout"/></svg>
+        <span class="wordmark" style="font-size:15pt; display:block; margin-top:-2mm;">broto</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:3mm;">Outras variações proibidas: aplicar sobre fundo de baixo contraste (verde sobre verde), adicionar sombra ou contorno não previsto, girar o símbolo, ou usar arquivos em baixa resolução.</p>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">08</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 09 — PALETA DE CORES -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Linguagem visual</span><span class="dots">08</span></div>
+  <span class="kicker">Linguagem visual</span>
+  <h1 class="title">Paleta de cores</h1>
+  <p class="lede">Cinco cores, cada uma com uma função e uma razão específica para existir na paleta da BROTO.</p>
+
+  <div class="swatchgrid" style="margin-bottom:5mm;">
+    <div class="swatch"><div class="chip" style="background:#2F7A4D;"></div><div class="info"><span class="role">Verde-broto · primária</span><span class="hex">#2F7A4D</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#16241C;"></div><div class="info"><span class="role">Verde-noite · ink</span><span class="hex">#16241C</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#C1622D;"></div><div class="info"><span class="role">Terracota · destaque</span><span class="hex">#C1622D</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#F5F1E3; border-bottom:0.6pt solid var(--line);"></div><div class="info"><span class="role">Areia · neutra clara</span><span class="hex">#F5F1E3</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#6B6A5C;"></div><div class="info"><span class="role">Pedra · neutra escura</span><span class="hex">#6B6A5C</span></div></div>
+  </div>
+
+  <table class="spec" style="margin-bottom:4mm;">
+    <tr><th>Cor</th><th>Justificativa</th></tr>
+    <tr><td>Verde-broto</td><td>Cor central da marca. Mais próxima de "folha nova" que "verde-pinheiro corporativo" — evita o clichê visual do setor de plantas/sustentabilidade.</td></tr>
+    <tr><td>Verde-noite</td><td>Substitui o preto puro em textos e no símbolo sobre fundo claro. Mais quente que preto puro, combina com o universo botânico sem perder contraste.</td></tr>
+    <tr><td>Terracota</td><td>Cor do vaso de barro. Usada com moderação — apenas em CTAs e destaques pontuais — nunca como cor dominante da marca.</td></tr>
+  </table>
+
+  <div class="note">
+    <span class="note-label">Hierarquia de uso</span>
+    <p>Verde-broto domina (60% das aplicações) · Verde-noite para texto e contraste (30%) · Terracota reservada a ações e destaques (10%, nunca em áreas grandes).</p>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">09</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10 — TIPOGRAFIA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Linguagem visual</span><span class="dots">09</span></div>
+  <span class="kicker">Linguagem visual</span>
+  <h1 class="title">Tipografia</h1>
+  <p class="lede">Três papéis, três famílias — cada uma justificada pelo canal onde é mais usada.</p>
+
+  <div class="body-grid">
+    <div class="col">
+      <div class="specimen"><span class="role">Space Grotesk 700 · títulos</span><span style="font-family:'Space Grotesk'; font-weight:700; font-size:19pt;">broto cresce rápido</span></div>
+      <div class="specimen"><span class="role">Inter 400/500 · texto corrido</span><span style="font-family:'Inter'; font-weight:400; font-size:12.5pt;">Sua planta pode murchar na primeira semana.</span></div>
+      <div class="specimen"><span class="role">IBM Plex Mono · etiquetas de cuidado</span><span style="font-family:'IBM Plex Mono'; font-weight:500; font-size:10pt; letter-spacing:0.03em;">REGAR 2X/SEMANA · LUZ INDIRETA</span></div>
+    </div>
+    <div class="col">
+      <h2 class="label">Racional da escolha</h2>
+      <ul class="checklist">
+        <li><b>Space Grotesk (títulos)</b><span class="sub">geométrica com terminais levemente orgânicos — equilibra "confiável" e "amigável".</span></li>
+        <li><b>Inter (texto corrido)</b><span class="sub">alta legibilidade em telas pequenas, já que o app é o canal principal da marca.</span></li>
+        <li><b>IBM Plex Mono (etiquetas)</b><span class="sub">remete a etiquetas de viveiro/laboratório, reforça o tom didático da marca.</span></li>
+      </ul>
+      <div class="tip">
+        <span class="tip-label">Fonte substituta</span>
+        <p>Quando as fontes originais não estiverem disponíveis (ex: e-mail marketing): Arial/Helvetica no lugar de Inter, e um monoespaçado do sistema no lugar de IBM Plex Mono.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">10</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11 — ELEMENTOS GRÁFICOS -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Linguagem visual</span><span class="dots">10</span></div>
+  <span class="kicker">Linguagem visual</span>
+  <h1 class="title">Elementos gráficos</h1>
+  <p class="lede">Vocabulário visual derivado do próprio símbolo — folha única e ícones de cuidado no mesmo estilo de traço.</p>
+
+  <div class="pair" style="flex:1;">
+    <div class="col">
+      <h2 class="label">Padrão de folhas</h2>
+      <div class="frame" style="height:52mm; overflow:hidden; position:relative; background:var(--green-soft);">
+        <svg viewBox="0 0 200 200" style="width:100%; height:100%; position:absolute;">
+          <g class="mark-green" opacity="0.55">
+            <use href="#leafsingle" x="0" y="-10" width="40" transform="rotate(10 20 40)"/>
+            <use href="#leafsingle" x="55" y="10" width="40" transform="rotate(-15 75 60)"/>
+            <use href="#leafsingle" x="120" y="-15" width="40" transform="rotate(20 140 35)"/>
+            <use href="#leafsingle" x="20" y="90" width="40" transform="rotate(-8 40 140)"/>
+            <use href="#leafsingle" x="90" y="100" width="40" transform="rotate(14 110 150)"/>
+            <use href="#leafsingle" x="155" y="95" width="40" transform="rotate(-20 175 145)"/>
+            <use href="#leafsingle" x="-20" y="150" width="40" transform="rotate(6 0 200)"/>
+          </g>
+        </svg>
+      </div>
+      <p class="cap">Uso: fundos de embalagem, papel de presente, capas de redes — sempre em opacidade reduzida sobre a cor Areia ou Verde-broto-soft.</p>
+    </div>
+    <div class="col">
+      <h2 class="label">Ícones de cuidado</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm;">
+        <div class="frame" style="height:24mm;"><svg viewBox="0 0 60 60" style="width:11mm;" class="mark-terracotta"><circle cx="30" cy="30" r="11" fill="currentColor"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="30" y1="2" x2="30" y2="12"/><line x1="30" y1="48" x2="30" y2="58"/><line x1="2" y1="30" x2="12" y2="30"/><line x1="48" y1="30" x2="58" y2="30"/><line x1="10" y1="10" x2="17" y2="17"/><line x1="43" y1="43" x2="50" y2="50"/><line x1="50" y1="10" x2="43" y2="17"/><line x1="17" y1="43" x2="10" y2="50"/></g></svg></div>
+        <div class="frame" style="height:24mm;"><svg viewBox="0 0 60 60" style="width:9mm;" class="mark-green"><path d="M30,4 C44,26 50,36 30,54 C10,36 16,26 30,4 Z" fill="currentColor"/></svg></div>
+        <div class="frame" style="height:24mm;"><svg viewBox="0 0 60 60" style="width:8mm;" class="mark-ink"><rect x="24" y="6" width="12" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="30" cy="46" r="9" fill="currentColor"/></svg></div>
+      </div>
+      <p class="cap">Sol (luz) · gota (rega) · termômetro (temperatura) — usados nas etiquetas das plantas, sempre em par com o texto em IBM Plex Mono.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">11</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12 — TOM DE VOZ -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Linguagem visual</span><span class="dots">11</span></div>
+  <span class="kicker">Linguagem visual</span>
+  <h1 class="title">Tom de voz</h1>
+  <p class="lede">Direta, bem-humorada, nunca professoral — a marca fala como alguém que também já matou uma planta.</p>
+
+  <div class="body-grid">
+    <div class="col">
+      <div class="note">
+        <span class="note-label">Fazemos</span>
+        <p style="font-size:9.6pt;">"Sua planta pode murchar na primeira semana. Normal — ela também tá se adaptando."</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="tip">
+        <span class="tip-label">Não fazemos</span>
+        <p style="font-size:9.6pt;">"Cultive a jornada verde da sua alma com nossa curadoria botânica exclusiva."</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="label" style="margin-top:5mm;">Vocabulário característico</h2>
+  <ul class="checklist">
+    <li><b>Usa:</b> "vinga", "broto", "primeira semana", "normal errar"</li>
+    <li><b>Evita:</b> "jornada", "curadoria", "exclusivo", "alma verde" — qualquer linguagem que soe como propaganda de bem-estar.</li>
+  </ul>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">12</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 13 — GRID E LAYOUT -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Aplicação</span><span class="dots">12</span></div>
+  <span class="kicker">Aplicação</span>
+  <h1 class="title">Grid &amp; layout</h1>
+  <p class="lede">12 colunas para digital, 6 para impresso — margem mínima de 24px (mobile) ou 3x do símbolo (impresso).</p>
+
+  <div class="frame" style="flex:1; position:relative; padding:6mm;">
+    <span class="fr-tag">Exemplo aplicado — post de feed</span>
+    <div style="width:100%; height:100%; display:grid; grid-template-columns:repeat(12,1fr); gap:1.5mm; padding-top:6mm;">
+      <div style="grid-column:1/13; background:var(--line); opacity:0.4; height:4mm;"></div>
+      <div style="grid-column:2/8; background:var(--green); border-radius:2mm; display:flex; align-items:center; justify-content:center; grid-row:2/9;">
+        <svg viewBox="0 0 120 170" style="width:14mm;" class="mark-paper"><use href="#sprout"/></svg>
+      </div>
+      <div style="grid-column:9/12; grid-row:2/4; background:var(--terracotta-soft); border-radius:2mm;"></div>
+      <div style="grid-column:9/12; grid-row:5/9; background:var(--paper-alt); border-radius:2mm; border:0.5pt solid var(--line-strong);"></div>
+    </div>
+  </div>
+  <p class="cap">O símbolo sempre ocupa colunas inteiras — nunca é cortado por uma coluna no meio.</p>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">13</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 14 — APLICAÇÕES DA MARCA -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Aplicação</span><span class="dots">13</span></div>
+  <span class="kicker">Aplicação</span>
+  <h1 class="title">Aplicações da marca</h1>
+  <p class="lede">O sistema funcionando em três peças reais do dia a dia da BROTO.</p>
+
+  <div class="cols3" style="flex:1;">
+    <div class="c">
+      <div class="frame" style="height:38mm; background:var(--ink); position:relative; flex-direction:column; align-items:flex-start; padding:5mm;">
+        <span class="fr-tag" style="color:#8FA595;">Cartão de visita</span>
+        <div class="lockup-h" style="margin-top:auto;"><svg viewBox="0 0 120 170" style="width:6mm;" class="mark-green"><use href="#sprout"/></svg><span class="wordmark" style="font-size:10pt; color:var(--paper);">broto</span></div>
+        <span style="font-family:'Inter'; font-size:6pt; color:#B9C2B5; margin-top:2mm;">Ana Souza — Atendimento</span>
+      </div>
+      <p class="cap">Fundo Verde-noite, símbolo em Verde-broto, texto em Areia.</p>
+    </div>
+    <div class="c">
+      <div class="frame" style="height:38mm; background:var(--paper-alt); position:relative; flex-direction:column; align-items:center; justify-content:center;">
+        <span class="fr-tag">Post Instagram</span>
+        <svg viewBox="0 0 120 170" style="width:9mm;" class="mark-green"><use href="#sprout"/></svg>
+        <span class="wordmark" style="font-size:9pt; margin-top:1.5mm;">broto</span>
+        <span style="font-family:'Inter'; font-size:6pt; color:var(--ink-soft); margin-top:2mm;">"seu broto chegou 🌱"</span>
+      </div>
+      <p class="cap">Fundo Areia, composição centralizada, legenda no tom de voz da marca.</p>
+    </div>
+    <div class="c">
+      <div class="frame" style="height:38mm; background:var(--paper); border:0.6pt dashed var(--line-strong); position:relative; flex-direction:column; align-items:flex-start; padding:5mm;">
+        <span class="fr-tag">Etiqueta de cuidado</span>
+        <svg viewBox="0 0 120 170" style="width:6mm; margin-top:auto;" class="mark-green"><use href="#sprout"/></svg>
+        <span style="font-family:'IBM Plex Mono'; font-size:6.4pt; color:var(--ink); margin-top:2mm; letter-spacing:0.02em;">REGA 2X/SEMANA<br>LUZ INDIRETA · 18–26°C</span>
+      </div>
+      <p class="cap">Fixada no vaso — reforça o tom didático usando a fonte utilitária.</p>
+    </div>
+  </div>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">14</span></div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 15 — FICHA TÉCNICA FINAL -->
+<!-- ============================================================ -->
+<section class="page">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="meta"><span>Encerramento</span><span class="dots">14/14</span></div>
+  <span class="kicker">Resumo técnico</span>
+  <h1 class="title">Ficha técnica final</h1>
+  <p class="lede">Todos os códigos da marca BROTO reunidos em uma única página de consulta rápida.</p>
+
+  <h2 class="label">Cores</h2>
+  <table class="spec" style="margin-bottom:5mm;">
+    <tr><th>Função</th><th>HEX</th><th>RGB</th><th>CMYK aprox.</th></tr>
+    <tr><td>Verde-broto (primária)</td><td>#2F7A4D</td><td>47, 122, 77</td><td>75/20/70/10</td></tr>
+    <tr><td>Verde-noite (ink)</td><td>#16241C</td><td>22, 36, 28</td><td>80/55/75/70</td></tr>
+    <tr><td>Terracota (destaque)</td><td>#C1622D</td><td>193, 98, 45</td><td>10/65/95/2</td></tr>
+    <tr><td>Areia (neutra clara)</td><td>#F5F1E3</td><td>245, 241, 227</td><td>2/2/10/0</td></tr>
+    <tr><td>Pedra (neutra escura)</td><td>#6B6A5C</td><td>107, 106, 92</td><td>45/40/50/15</td></tr>
+  </table>
+
+  <h2 class="label">Tipografia</h2>
+  <table class="spec" style="margin-bottom:5mm;">
+    <tr><th>Papel</th><th>Família</th><th>Pesos usados</th><th>Fonte substituta</th></tr>
+    <tr><td>Título</td><td>Space Grotesk</td><td>500, 700</td><td>Helvetica Bold</td></tr>
+    <tr><td>Texto</td><td>Inter</td><td>400, 500</td><td>Arial</td></tr>
+    <tr><td>Utilitária</td><td>IBM Plex Mono</td><td>400, 500</td><td>Courier New</td></tr>
+  </table>
+
+  <h2 class="label">Arquivos do logotipo</h2>
+  <table class="spec">
+    <tr><th>Versão</th><th>Formatos entregues</th><th>Uso recomendado</th></tr>
+    <tr><td>Principal</td><td>SVG, PNG, PDF</td><td>Papelaria, site, documentos</td></tr>
+    <tr><td>Secundária</td><td>SVG, PNG</td><td>Formatos quadrados/verticais</td></tr>
+    <tr><td>Símbolo</td><td>SVG, PNG, ICO</td><td>Favicon, avatar, app icon</td></tr>
+  </table>
+
+  <div class="footer"><span>BROTO — Manual de Identidade Visual</span><span class="pnum">15</span></div>
+</section>
+
+</body>
+</html>
